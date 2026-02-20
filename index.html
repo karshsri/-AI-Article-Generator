@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Article Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #ff7eb3;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff4f9a;
+      transform: scale(1.05);
+    }
+
+    .loading {
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+    }
+
+    .spinner {
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .output {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      max-height: 400px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+
+    @media(max-width: 600px) {
+      .input-group {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>✨ AI Article Generator</h1>
+
+  <div class="input-group">
+    <input type="text" id="topic" placeholder="Enter article topic...">
+    <button onclick="generate()">Generate</button>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Generating article...</p>
+  </div>
+
+  <div class="output" id="result"></div>
+</div>
+
+<script>
+async function generate() {
+  const topic = document.getElementById("topic").value;
+  const resultDiv = document.getElementById("result");
+  const loading = document.getElementById("loading");
+
+  if (!topic) {
+    alert("Please enter a topic!");
+    return;
+  }
+
+  resultDiv.innerHTML = "";
+  loading.style.display = "block";
+
+  try {
+    const response = await fetch("https://karsh.app.n8n.cloud/webhook/generate-article", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ topic })
+    });
+
+    const data = await response.json();
+
+    loading.style.display = "none";
+    resultDiv.innerHTML = data.article.replace(/\n/g, "<br>");
+
+  } catch (error) {
+    loading.style.display = "none";
+    resultDiv.innerHTML = "❌ Something went wrong!";
+  }
+}
+</script>
+
+</body>
+</html>
