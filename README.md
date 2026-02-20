@@ -1,4 +1,4 @@
-# 🧠 NeuroWrite AI Lab
+# 🧠 AI Article Generator
 
 A futuristic AI-powered article generator built using workflow automation and LLM APIs.
 
@@ -6,8 +6,8 @@ A futuristic AI-powered article generator built using workflow automation and LL
 
 ## 🚀 Live Demo
 
-🔗 **Live Application:** https://YOUR_NETLIFY_LINK  
-🔗 **GitHub Repository:** https://github.com/YOUR_GITHUB_USERNAME/neurowrite-ai  
+🔗 **Live Application:** https://charming-caramel-035138.netlify.app/  
+🔗 **GitHub Repository:** https://github.com/karshsri/-AI-Article-Generator.git  
 
 ---
 
@@ -18,17 +18,6 @@ A futuristic AI-powered article generator built using workflow automation and LL
 - 🚀 Groq API (LLaMA Model)
 - ☁️ Netlify (Deployment)
 - 📦 GitHub (Version Control)
-
----
-
-## 🔥 Features
-
-- 🌙 Dark Mode Toggle  
-- 🎨 Multiple Color Themes  
-- 📊 Live Word Counter  
-- 📄 Download Article as PDF  
-- 🤖 Typing Animation Effect  
-- 🧠 Futuristic AI Lab UI  
 
 ---
 
